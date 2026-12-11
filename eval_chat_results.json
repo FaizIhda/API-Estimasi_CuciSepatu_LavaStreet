@@ -1,0 +1,150 @@
+{
+  "zero_shot": {
+    "field_accuracy_pct": {
+      "customer_name": 100.0,
+      "phone_number": 100.0,
+      "shoe_item": 95.0,
+      "shoe_material": 90.0,
+      "primary_catalog_code": 95.0,
+      "addon_names": 100.0,
+      "delivery_method": 100.0,
+      "target_date": 100.0,
+      "extra_notes": 60.0
+    },
+    "avg_accuracy_pct": 93.33,
+    "avg_latency_sec": 0.827,
+    "mismatches": [
+      {
+        "id": "DS-02",
+        "field": "primary_catalog_code",
+        "expected": "DEEP",
+        "predicted": null
+      },
+      {
+        "id": "DS-02",
+        "field": "extra_notes",
+        "expected": "Bisa diambil ke rumah di Rungkut",
+        "predicted": "Kondisi sepatu kotor banget, minta diambil ke rumah di Rungkut"
+      },
+      {
+        "id": "DS-04",
+        "field": "shoe_item",
+        "expected": null,
+        "predicted": "sepatu"
+      },
+      {
+        "id": "DS-05",
+        "field": "extra_notes",
+        "expected": "Warna pudar hitam doff; tolong jahitan samping dicek juga",
+        "predicted": "Warna pudar, minta repaint hitam doff, dan tolong jahitan samping dicek juga."
+      },
+      {
+        "id": "DS-06",
+        "field": "shoe_material",
+        "expected": null,
+        "predicted": "suede"
+      },
+      {
+        "id": "DS-07",
+        "field": "extra_notes",
+        "expected": "Sabtu pagi mau dipakai lari",
+        "predicted": "mau dipakai lari sabtu pagi"
+      },
+      {
+        "id": "DS-08",
+        "field": "shoe_material",
+        "expected": null,
+        "predicted": "canvas"
+      },
+      {
+        "id": "DS-09",
+        "field": "extra_notes",
+        "expected": "Jemput ke kos",
+        "predicted": null
+      },
+      {
+        "id": "DS-12",
+        "field": "extra_notes",
+        "expected": null,
+        "predicted": "meminta dikirim balik"
+      },
+      {
+        "id": "DS-13",
+        "field": "extra_notes",
+        "expected": "Sepatu bau apek sama debuan, menanyakan rekomendasi paket",
+        "predicted": "Sepatu bau apek dan berdebu, meminta rekomendasi paket."
+      },
+      {
+        "id": "DS-15",
+        "field": "extra_notes",
+        "expected": null,
+        "predicted": "sol sepatu futsal Specs"
+      },
+      {
+        "id": "DS-18",
+        "field": "extra_notes",
+        "expected": "Besok pagi harus udah beres",
+        "predicted": "harus sudah beres besok pagi"
+      }
+    ]
+  },
+  "few_shot": {
+    "field_accuracy_pct": {
+      "customer_name": 100.0,
+      "phone_number": 100.0,
+      "shoe_item": 90.0,
+      "shoe_material": 100.0,
+      "primary_catalog_code": 100.0,
+      "addon_names": 100.0,
+      "delivery_method": 100.0,
+      "target_date": 100.0,
+      "extra_notes": 75.0
+    },
+    "avg_accuracy_pct": 96.11,
+    "avg_latency_sec": 0.813,
+    "mismatches": [
+      {
+        "id": "DS-04",
+        "field": "shoe_item",
+        "expected": null,
+        "predicted": "sepatu kanvas"
+      },
+      {
+        "id": "DS-05",
+        "field": "extra_notes",
+        "expected": "Warna pudar hitam doff; tolong jahitan samping dicek juga",
+        "predicted": "Warna pudar, mau repaint hitam doff, tolong jahitan samping dicek juga"
+      },
+      {
+        "id": "DS-06",
+        "field": "extra_notes",
+        "expected": "Sol depan mulai menganga",
+        "predicted": "Sol depan Vans Old Skool mulai menganga"
+      },
+      {
+        "id": "DS-13",
+        "field": "extra_notes",
+        "expected": "Sepatu bau apek sama debuan, menanyakan rekomendasi paket",
+        "predicted": "Sepatu bau apek sama debuan, bagusnya paket apa ya?"
+      },
+      {
+        "id": "DS-17",
+        "field": "shoe_item",
+        "expected": "Saloman XT-6",
+        "predicted": "Salomon XT-6"
+      },
+      {
+        "id": "DS-18",
+        "field": "extra_notes",
+        "expected": "Besok pagi harus udah beres",
+        "predicted": "Warna hitam, besok pagi harus sudah beres"
+      },
+      {
+        "id": "DS-19",
+        "field": "extra_notes",
+        "expected": "Talinya jangan dilepas kalau bisa",
+        "predicted": "Tali sepatu jangan dilepas"
+      }
+    ]
+  }
+}

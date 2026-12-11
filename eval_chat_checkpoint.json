@@ -1,0 +1,580 @@
+{
+  "zero_shot": {
+    "DS-01": {
+      "pred": {
+        "customer_name": "Andi",
+        "phone_number": "081234567890",
+        "shoe_item": "Nike Air Force 1",
+        "shoe_material": null,
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-07",
+        "extra_notes": null
+      },
+      "latency": 0.817
+    },
+    "DS-02": {
+      "pred": {
+        "customer_name": "Rina",
+        "phone_number": "0857-8811-2233",
+        "shoe_item": "New Balance 574",
+        "shoe_material": "suede",
+        "primary_catalog_code": null,
+        "addon_names": [
+          "water repellent"
+        ],
+        "delivery_method": "pickup",
+        "target_date": null,
+        "extra_notes": "Kondisi sepatu kotor banget, minta diambil ke rumah di Rungkut"
+      },
+      "latency": 1.833
+    },
+    "DS-03": {
+      "pred": {
+        "customer_name": "Dimas",
+        "phone_number": "081933445566",
+        "shoe_item": "Adidas Samba",
+        "shoe_material": null,
+        "primary_catalog_code": "UNYELLOW",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-11",
+        "extra_notes": "bagian tumit agak lecet dikit"
+      },
+      "latency": 0.788
+    },
+    "DS-04": {
+      "pred": {
+        "customer_name": null,
+        "phone_number": null,
+        "shoe_item": "sepatu",
+        "shoe_material": "canvas",
+        "primary_catalog_code": "FAST",
+        "addon_names": [],
+        "delivery_method": null,
+        "target_date": "2026-12-12",
+        "extra_notes": null
+      },
+      "latency": 0.656
+    },
+    "DS-05": {
+      "pred": {
+        "customer_name": "Budi",
+        "phone_number": "082144556677",
+        "shoe_item": "Dr. Martens 1461",
+        "shoe_material": "leather",
+        "primary_catalog_code": "REPAINT",
+        "addon_names": [],
+        "delivery_method": "delivery",
+        "target_date": null,
+        "extra_notes": "Warna pudar, minta repaint hitam doff, dan tolong jahitan samping dicek juga."
+      },
+      "latency": 0.751
+    },
+    "DS-06": {
+      "pred": {
+        "customer_name": "Sinta",
+        "phone_number": "+6281355667788",
+        "shoe_item": "Vans Old Skool",
+        "shoe_material": "suede",
+        "primary_catalog_code": "REGLUE",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-14",
+        "extra_notes": "sol depan mulai menganga"
+      },
+      "latency": 0.833
+    },
+    "DS-07": {
+      "pred": {
+        "customer_name": "Tari",
+        "phone_number": "085611223344",
+        "shoe_item": "sepatu lari Asics Novablast",
+        "shoe_material": "mesh",
+        "primary_catalog_code": "EXPRESS",
+        "addon_names": [],
+        "delivery_method": "delivery",
+        "target_date": "2026-12-12",
+        "extra_notes": "mau dipakai lari sabtu pagi"
+      },
+      "latency": 0.737
+    },
+    "DS-08": {
+      "pred": {
+        "customer_name": "Yusuf",
+        "phone_number": "087899001122",
+        "shoe_item": "Converse Chuck 70",
+        "shoe_material": "canvas",
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-11",
+        "extra_notes": null
+      },
+      "latency": 1.056
+    },
+    "DS-09": {
+      "pred": {
+        "customer_name": "Nadia",
+        "phone_number": "081298765432",
+        "shoe_item": "sepatu Timberland",
+        "shoe_material": "nubuck",
+        "primary_catalog_code": "DEEP",
+        "addon_names": [
+          "parfum sepatu"
+        ],
+        "delivery_method": "pickup",
+        "target_date": null,
+        "extra_notes": null
+      },
+      "latency": 0.733
+    },
+    "DS-10": {
+      "pred": {
+        "customer_name": null,
+        "phone_number": null,
+        "shoe_item": "Adidas Ultraboost",
+        "shoe_material": "knit",
+        "primary_catalog_code": "FAST",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-12",
+        "extra_notes": "kena cipratan lumpur dikit"
+      },
+      "latency": 0.844
+    },
+    "DS-11": {
+      "pred": {
+        "customer_name": "Kevin",
+        "phone_number": "083844556611",
+        "shoe_item": "Puma Palermo",
+        "shoe_material": null,
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-15",
+        "extra_notes": null
+      },
+      "latency": 0.787
+    },
+    "DS-12": {
+      "pred": {
+        "customer_name": "Maya",
+        "phone_number": "081122334455",
+        "shoe_item": "Nike Dunk Low",
+        "shoe_material": null,
+        "primary_catalog_code": "UNYELLOW",
+        "addon_names": [
+          "water repellent",
+          "ganti tali sepatu"
+        ],
+        "delivery_method": "delivery",
+        "target_date": null,
+        "extra_notes": "meminta dikirim balik"
+      },
+      "latency": 0.727
+    },
+    "DS-13": {
+      "pred": {
+        "customer_name": "Fahmi",
+        "phone_number": "085233445566",
+        "shoe_item": "sneakers",
+        "shoe_material": "synthetic",
+        "primary_catalog_code": null,
+        "addon_names": [],
+        "delivery_method": null,
+        "target_date": null,
+        "extra_notes": "Sepatu bau apek dan berdebu, meminta rekomendasi paket."
+      },
+      "latency": 0.723
+    },
+    "DS-14": {
+      "pred": {
+        "customer_name": "Clara",
+        "phone_number": "081566778899",
+        "shoe_item": "On Cloudtilt",
+        "shoe_material": "mixed",
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-13",
+        "extra_notes": null
+      },
+      "latency": 0.65
+    },
+    "DS-15": {
+      "pred": {
+        "customer_name": "Rizky",
+        "phone_number": "081277889900",
+        "shoe_item": "sepatu futsal Specs",
+        "shoe_material": null,
+        "primary_catalog_code": "REGLUE",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-12",
+        "extra_notes": "sol sepatu futsal Specs"
+      },
+      "latency": 0.716
+    },
+    "DS-16": {
+      "pred": {
+        "customer_name": "Bagas",
+        "phone_number": "089612345678",
+        "shoe_item": "Jordan 1 Low",
+        "shoe_material": null,
+        "primary_catalog_code": "REPAINT",
+        "addon_names": [],
+        "delivery_method": "pickup",
+        "target_date": null,
+        "extra_notes": "Warna putih dan merah kayak Chicago"
+      },
+      "latency": 0.807
+    },
+    "DS-17": {
+      "pred": {
+        "customer_name": "Dina",
+        "phone_number": "082211223344",
+        "shoe_item": "Saloman XT-6",
+        "shoe_material": null,
+        "primary_catalog_code": null,
+        "addon_names": [],
+        "delivery_method": null,
+        "target_date": null,
+        "extra_notes": null
+      },
+      "latency": 1.032
+    },
+    "DS-18": {
+      "pred": {
+        "customer_name": "Putri",
+        "phone_number": "085899887766",
+        "shoe_item": "sepatu sekolah hitam",
+        "shoe_material": "leather",
+        "primary_catalog_code": "EXPRESS",
+        "addon_names": [],
+        "delivery_method": "pickup",
+        "target_date": "2026-12-12",
+        "extra_notes": "harus sudah beres besok pagi"
+      },
+      "latency": 1.062
+    },
+    "DS-19": {
+      "pred": {
+        "customer_name": "Hendra",
+        "phone_number": "081311447700",
+        "shoe_item": "Mizuno Wave Rider",
+        "shoe_material": null,
+        "primary_catalog_code": "FAST",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-16",
+        "extra_notes": "talinya jangan dilepas kalau bisa"
+      },
+      "latency": 1.612
+    },
+    "DS-20": {
+      "pred": {
+        "customer_name": "Lala",
+        "phone_number": "087766554433",
+        "shoe_item": "New Balance 2002R",
+        "shoe_material": null,
+        "primary_catalog_code": "UNYELLOW",
+        "addon_names": [],
+        "delivery_method": "delivery",
+        "target_date": null,
+        "extra_notes": "midsole kuning banget sama ada noda tinta dikit"
+      },
+      "latency": 0.694
+    }
+  },
+  "few_shot": {
+    "DS-01": {
+      "pred": {
+        "customer_name": "Andi",
+        "phone_number": "081234567890",
+        "shoe_item": "Nike Air Force 1",
+        "shoe_material": null,
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-07",
+        "extra_notes": null
+      },
+      "latency": 0.868
+    },
+    "DS-02": {
+      "pred": {
+        "customer_name": "Rina",
+        "phone_number": "0857-8811-2233",
+        "shoe_item": "New Balance 574",
+        "shoe_material": "suede",
+        "primary_catalog_code": "DEEP",
+        "addon_names": [
+          "Water Repellent"
+        ],
+        "delivery_method": "pickup",
+        "target_date": null,
+        "extra_notes": "Kotor banget, bisa diambil ke rumah di Rungkut"
+      },
+      "latency": 1.03
+    },
+    "DS-03": {
+      "pred": {
+        "customer_name": "Dimas",
+        "phone_number": "081933445566",
+        "shoe_item": "Adidas Samba",
+        "shoe_material": null,
+        "primary_catalog_code": "UNYELLOW",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-11",
+        "extra_notes": "Bagian tumit agak lecet dikit"
+      },
+      "latency": 0.767
+    },
+    "DS-04": {
+      "pred": {
+        "customer_name": null,
+        "phone_number": null,
+        "shoe_item": "sepatu kanvas",
+        "shoe_material": "canvas",
+        "primary_catalog_code": "FAST",
+        "addon_names": [],
+        "delivery_method": null,
+        "target_date": "2026-12-12",
+        "extra_notes": null
+      },
+      "latency": 0.713
+    },
+    "DS-05": {
+      "pred": {
+        "customer_name": "Budi",
+        "phone_number": "082144556677",
+        "shoe_item": "Dr. Martens 1461",
+        "shoe_material": "leather",
+        "primary_catalog_code": "REPAINT",
+        "addon_names": [],
+        "delivery_method": "delivery",
+        "target_date": null,
+        "extra_notes": "Warna pudar, mau repaint hitam doff, tolong jahitan samping dicek juga"
+      },
+      "latency": 0.674
+    },
+    "DS-06": {
+      "pred": {
+        "customer_name": "Sinta",
+        "phone_number": "+6281355667788",
+        "shoe_item": "Vans Old Skool",
+        "shoe_material": null,
+        "primary_catalog_code": "REGLUE",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-14",
+        "extra_notes": "Sol depan Vans Old Skool mulai menganga"
+      },
+      "latency": 0.751
+    },
+    "DS-07": {
+      "pred": {
+        "customer_name": "Tari",
+        "phone_number": "085611223344",
+        "shoe_item": "Asics Novablast",
+        "shoe_material": "mesh",
+        "primary_catalog_code": "EXPRESS",
+        "addon_names": [],
+        "delivery_method": "delivery",
+        "target_date": "2026-12-12",
+        "extra_notes": "Sabtu pagi mau dipakai lari"
+      },
+      "latency": 0.746
+    },
+    "DS-08": {
+      "pred": {
+        "customer_name": "Yusuf",
+        "phone_number": "087899001122",
+        "shoe_item": "Converse Chuck 70",
+        "shoe_material": null,
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-11",
+        "extra_notes": null
+      },
+      "latency": 0.745
+    },
+    "DS-09": {
+      "pred": {
+        "customer_name": "Nadia",
+        "phone_number": "081298765432",
+        "shoe_item": "Timberland",
+        "shoe_material": "nubuck",
+        "primary_catalog_code": "DEEP",
+        "addon_names": [
+          "parfum sepatu"
+        ],
+        "delivery_method": "pickup",
+        "target_date": null,
+        "extra_notes": "Jemput ke kos"
+      },
+      "latency": 0.996
+    },
+    "DS-10": {
+      "pred": {
+        "customer_name": null,
+        "phone_number": null,
+        "shoe_item": "Adidas Ultraboost",
+        "shoe_material": "knit",
+        "primary_catalog_code": "FAST",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-12",
+        "extra_notes": "Kena cipratan lumpur dikit"
+      },
+      "latency": 0.728
+    },
+    "DS-11": {
+      "pred": {
+        "customer_name": "Kevin",
+        "phone_number": "083844556611",
+        "shoe_item": "Puma Palermo",
+        "shoe_material": null,
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-15",
+        "extra_notes": null
+      },
+      "latency": 0.959
+    },
+    "DS-12": {
+      "pred": {
+        "customer_name": "Maya",
+        "phone_number": "081122334455",
+        "shoe_item": "Nike Dunk Low",
+        "shoe_material": null,
+        "primary_catalog_code": "UNYELLOW",
+        "addon_names": [
+          "Water Repellent",
+          "Ganti Tali Sepatu"
+        ],
+        "delivery_method": "delivery",
+        "target_date": null,
+        "extra_notes": null
+      },
+      "latency": 0.752
+    },
+    "DS-13": {
+      "pred": {
+        "customer_name": "Fahmi",
+        "phone_number": "085233445566",
+        "shoe_item": "sneakers",
+        "shoe_material": "synthetic",
+        "primary_catalog_code": null,
+        "addon_names": [],
+        "delivery_method": null,
+        "target_date": null,
+        "extra_notes": "Sepatu bau apek sama debuan, bagusnya paket apa ya?"
+      },
+      "latency": 1.0
+    },
+    "DS-14": {
+      "pred": {
+        "customer_name": "Clara",
+        "phone_number": "081566778899",
+        "shoe_item": "On Cloudtilt",
+        "shoe_material": "mixed",
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-13",
+        "extra_notes": null
+      },
+      "latency": 1.152
+    },
+    "DS-15": {
+      "pred": {
+        "customer_name": "Rizky",
+        "phone_number": "081277889900",
+        "shoe_item": "sepatu futsal Specs",
+        "shoe_material": null,
+        "primary_catalog_code": "REGLUE",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-12",
+        "extra_notes": null
+      },
+      "latency": 1.082
+    },
+    "DS-16": {
+      "pred": {
+        "customer_name": "Bagas",
+        "phone_number": "089612345678",
+        "shoe_item": "Jordan 1 Low",
+        "shoe_material": null,
+        "primary_catalog_code": "REPAINT",
+        "addon_names": [],
+        "delivery_method": "pickup",
+        "target_date": null,
+        "extra_notes": "Repaint jadi warna putih dan merah kayak Chicago"
+      },
+      "latency": 0.768
+    },
+    "DS-17": {
+      "pred": {
+        "customer_name": "Dina",
+        "phone_number": "082211223344",
+        "shoe_item": "Salomon XT-6",
+        "shoe_material": null,
+        "primary_catalog_code": null,
+        "addon_names": [],
+        "delivery_method": null,
+        "target_date": null,
+        "extra_notes": null
+      },
+      "latency": 0.732
+    },
+    "DS-18": {
+      "pred": {
+        "customer_name": "Putri",
+        "phone_number": "085899887766",
+        "shoe_item": "sepatu sekolah",
+        "shoe_material": "leather",
+        "primary_catalog_code": "EXPRESS",
+        "addon_names": [],
+        "delivery_method": "pickup",
+        "target_date": "2026-12-12",
+        "extra_notes": "Warna hitam, besok pagi harus sudah beres"
+      },
+      "latency": 1.119
+    },
+    "DS-19": {
+      "pred": {
+        "customer_name": "Hendra",
+        "phone_number": "081311447700",
+        "shoe_item": "Mizuno Wave Rider",
+        "shoe_material": null,
+        "primary_catalog_code": "FAST",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-16",
+        "extra_notes": "Tali sepatu jangan dilepas"
+      },
+      "latency": 0.685
+    },
+    "DS-20": {
+      "pred": {
+        "customer_name": "Lala",
+        "phone_number": "087766554433",
+        "shoe_item": "New Balance 2002R",
+        "shoe_material": null,
+        "primary_catalog_code": "UNYELLOW",
+        "addon_names": [],
+        "delivery_method": "delivery",
+        "target_date": null,
+        "extra_notes": "midsole kuning banget sama ada noda tinta dikit"
+      },
+      "latency": 0.743
+    }
+  }
+}

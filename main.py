@@ -7,6 +7,16 @@ Original file is located at
     https://colab.research.google.com/drive/1pO_9t5vrLtJMfCo3ctJBXavbOqB2xouV
 """
 
+#!pip install -q google-genai
+#install gen ai versi colab harus dijalankan
+
+#import os
+#from google.colab import userdata
+
+#os.environ["GEMINI_API_KEY"] = userdata.get("GEMINI_API_KEY")
+
+import os
+from google import genai
 from datetime import datetime
 from typing import Literal
 import joblib
@@ -18,10 +28,13 @@ from pydantic import BaseModel, Field
 MODEL_PATH = "estimasi_cuci_sepatu.joblib"
 
 app = FastAPI(
-    title="Prediksi Estimasi Cuci Sepatu API",
-    version="1.0.0",
-    description="API prediksi estimasi waktu pengerjaan cuci sepatu berbasis ML dengan model linear regresi"
+    title="LAVE STREAT AI Service API",
+    version="1.1.0",
+    description="API estimasi waktu pengerjaan cuci sepatu (ML) dan Smart After-Care (Generative AI)"
 )
+
+from chat_extraction_router import router as chat_extraction_router
+app.include_router(chat_extraction_router)
 
 artifact = joblib.load(MODEL_PATH)
 pipeline = artifact["pipeline"]
@@ -47,12 +60,115 @@ class PredictionResponse(BaseModel):
     estimated_days: int
     estimate_source: Literal["ai"] = "ai"
 
+class AftercareRequest(BaseModel):
+    customer_name: str = Field(..., min_length=1)
+    order_code: str = Field(..., min_length=1)
+    primary_catalog_code: Literal["FAST", "DEEP", "EXPRESS", "UNYELLOW", "REPAINT", "REGLUE"]
+    shoe_material: Literal["canvas", "mesh", "knit", "synthetic", "leather", "suede", "nubuck"]
+    dirt_level: Literal["ringan", "sedang", "berat", "noda_khusus"] = "sedang"
+    addon_names: list[str] = Field(default_factory=list)
+    extra_notes: str | None = None
+
+
+class AftercareResponse(BaseModel):
+    order_code: str
+    message: str
+    source: Literal["genai", "fallback"]
+
+SERVICE_CARE_RULES = {
+    "FAST": "Hindari langsung dipakai menerobos genangan air atau lumpur tebal setelah diambil.",
+    "EXPRESS": "Hindari langsung dipakai di kondisi basah atau berlumpur agar hasil perawatan cepat terjaga.",
+    "DEEP": "Simpan di tempat bersirkulasi udara baik dan hindari paparan panas berlebih.",
+    "UNYELLOW": "Hindari menjemur sepatu di bawah sinar matahari langsung agar bagian sol tidak cepat menguning kembali.",
+    "REPAINT": "Hindari gesekan keras atau tekukan ekstrem pada area cat baru selama 24–48 jam awal.",
+    "REGLUE": "Hindari merendam sepatu atau memakainya saat hujan deras selama 48 jam pertama agar daya rekat lem optimal.",
+}
+
+MATERIAL_CARE_RULES = {
+    "suede": "Jauhkan dari air; jika ada debu kering, sikat perlahan searah menggunakan sikat kering berbulu halus.",
+    "nubuck": "Hindari terkena air atau cairan basah; bersihkan debu ringan secara lembut sesuai arah serat.",
+    "leather": "Jika terkena kotoran ringan, lap dengan kain lembut yang sedikit lembap lalu angin-anginkan di suhu ruang.",
+    "canvas": "Jika terkena noda ringan, bersihkan segera dengan kain atau sikat lembut dan hindari perendaman lama.",
+    "mesh": "Bersihkan debu atau noda ringan dengan sikat halus dan hindari menyikat terlalu keras pada bagian jaring.",
+    "knit": "Hindari tarikan atau sikat kasar agar permukaan rajutan tidak berserabut.",
+    "synthetic": "Lap noda ringan dengan kain lembut dan hindari suhu panas tinggi.",
+}
+
 
 def derive_time_flags(ts_str: str | None) -> tuple[int, int]:
     dt = datetime.fromisoformat(ts_str) if ts_str else datetime.now()
     is_weekend = 1 if dt.weekday() >= 5 else 0
     is_rainy_season = 1 if dt.month in [1, 2, 3, 4, 11, 12] else 0
     return is_weekend, is_rainy_season
+
+def build_aftercare_fallback(req: AftercareRequest) -> str:
+    service_tip = SERVICE_CARE_RULES[req.primary_catalog_code]
+    material_tip = MATERIAL_CARE_RULES[req.shoe_material]
+    addon_line = (
+        f"\n- Catatan tambahan layanan/add-on ({', '.join(req.addon_names)}): "
+        f"tetap bersihkan kotoran secara berkala agar perlindungannya lebih awet."
+        if req.addon_names
+        else ""
+    )
+
+    return (
+        f"Halo Kak {req.customer_name}, pesanan sepatu ({req.order_code}) dengan layanan "
+        f"{req.primary_catalog_code} di LAVE STREAT sudah selesai diproses.\n\n"
+        f"Tips perawatan setelah pengambilan:\n"
+        f"- {service_tip}\n"
+        f"- Untuk bahan {req.shoe_material} (kondisi {req.dirt_level}): {material_tip}"
+        f"{addon_line}\n"
+        f"- Disarankan melakukan perawatan rutin setiap 3–4 minggu agar sepatu tetap terjaga.\n\n"
+        f"Terima kasih telah mempercayakan sepatu Anda kepada LAVE STREAT!"
+    )
+
+def generate_aftercare_message(req: AftercareRequest) -> tuple[str, Literal["genai", "fallback"]]:
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        return build_aftercare_fallback(req), "fallback"
+
+    service_rule = SERVICE_CARE_RULES[req.primary_catalog_code]
+    material_rule = MATERIAL_CARE_RULES[req.shoe_material]
+    addons_text = ", ".join(req.addon_names) if req.addon_names else "tidak ada"
+    notes_text = req.extra_notes if req.extra_notes else "tidak ada"
+
+    prompt = f"""
+Kamu adalah asisten layanan pelanggan untuk UMKM cuci sepatu bernama LAVE STREAT.
+Buatkan pesan edukasi after-care dalam bahasa Indonesia yang ramah, jelas, dan siap disalin oleh admin ke pelanggan.
+Penting: Jangan menulis seolah-olah pesan ini otomatis terkirim ke WhatsApp pelanggan.
+
+Data pesanan:
+- Nama pelanggan: {req.customer_name}
+- Kode pesanan: {req.order_code}
+- Layanan utama: {req.primary_catalog_code}
+- Material sepatu: {req.shoe_material}
+- Tingkat kotoran: {req.dirt_level}
+- Add-on: {addons_text}
+- Catatan tambahan: {notes_text}
+
+Acuan perawatan wajib:
+- Layanan: {service_rule}
+- Material: {material_rule}
+
+Format keluaran:
+1. Sapaan hangat dan informasi bahwa pesanan di LAVE STREAT sudah selesai.
+2. 2–3 poin edukasi perawatan yang praktis dan aman sesuai layanan serta material.
+3. Penutup berisi anjuran perawatan berkala dan ucapan terima kasih.
+Gunakan teks biasa yang rapi (boleh memakai tanda `-` untuk poin), tanpa markdown berlebih.
+"""
+
+    try:
+        client = genai.Client(api_key=api_key)
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=prompt,
+        )
+        text = (response.text or "").strip()
+        if not text:
+            return build_aftercare_fallback(req), "fallback"
+        return text, "genai"
+    except Exception:
+        return build_aftercare_fallback(req), "fallback"
 
 
 @app.get("/health")
@@ -100,3 +216,12 @@ def predict_duration(payload: PredictionRequest):
         )
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Gagal melakukan prediksi: {exc}")
+
+@app.post("/aftercare", response_model=AftercareResponse)
+def create_aftercare_message(payload: AftercareRequest):
+    message, source = generate_aftercare_message(payload)
+    return AftercareResponse(
+        order_code=payload.order_code,
+        message=message,
+        source=source,
+    )

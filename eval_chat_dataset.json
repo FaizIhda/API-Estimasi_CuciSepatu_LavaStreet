@@ -1,0 +1,332 @@
+{
+  "reference_date": "2026-12-11",
+  "samples": [
+    {
+      "id": "DS-01",
+      "scenario": "chat_lengkap_standar",
+      "chat_text": "Halo kak, saya mau cuci sepatu Nike Air Force 1 dengan layanan deep cleaning. Nanti saya antar sendiri besok tanggal 7 Desember. Atas nama Andi, nomor 081234567890.",
+      "expected": {
+        "customer_name": "Andi",
+        "phone_number": "081234567890",
+        "shoe_item": "Nike Air Force 1",
+        "shoe_material": null,
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-07",
+        "extra_notes": null
+      }
+    },
+    {
+      "id": "DS-02",
+      "scenario": "material_sensitif_suede_dan_addon",
+      "chat_text": "Pagi min, mau tanya buat bersihin sepatu New Balance 574 suede kotor banget, sekalian kasih water repellent ya. Bisa diambil ke rumah di Rungkut? WA aku 0857-8811-2233, nama Rina.",
+      "expected": {
+        "customer_name": "Rina",
+        "phone_number": "0857-8811-2233",
+        "shoe_item": "New Balance 574",
+        "shoe_material": "suede",
+        "primary_catalog_code": "DEEP",
+        "addon_names": [
+          "Water Repellent"
+        ],
+        "delivery_method": "pickup",
+        "target_date": null,
+        "extra_notes": "Bisa diambil ke rumah di Rungkut"
+      }
+    },
+    {
+      "id": "DS-03",
+      "scenario": "unyellowing_dan_catatan_midsole",
+      "chat_text": "Kak sol Adidas Samba aku udah menguning, mau unyellowing aja. Catatan: bagian tumit agak lecet dikit. An. Dimas, 081933445566, rencana drop ke outlet Jumat 11 Des 2026.",
+      "expected": {
+        "customer_name": "Dimas",
+        "phone_number": "081933445566",
+        "shoe_item": "Adidas Samba",
+        "shoe_material": null,
+        "primary_catalog_code": "UNYELLOW",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-11",
+        "extra_notes": "Bagian tumit agak lecet dikit"
+      }
+    },
+    {
+      "id": "DS-04",
+      "scenario": "chat_singkat_minim_info",
+      "chat_text": "Halo ka, mau fast clean sepatu kanvas dong. Besok ya.",
+      "expected": {
+        "customer_name": null,
+        "phone_number": null,
+        "shoe_item": null,
+        "shoe_material": "canvas",
+        "primary_catalog_code": "FAST",
+        "addon_names": [],
+        "delivery_method": null,
+        "target_date": "2026-12-12",
+        "extra_notes": null
+      }
+    },
+    {
+      "id": "DS-05",
+      "scenario": "repaint_leather_dengan_extra_notes",
+      "chat_text": "Siang kak, sepatu kulit Dr. Martens 1461 saya warnanya pudar, mau repaint hitam doff. Tolong jahitan samping dicek juga ya. Saya Budi (082144556677), mau diantar kurir toko.",
+      "expected": {
+        "customer_name": "Budi",
+        "phone_number": "082144556677",
+        "shoe_item": "Dr. Martens 1461",
+        "shoe_material": "leather",
+        "primary_catalog_code": "REPAINT",
+        "addon_names": [],
+        "delivery_method": "delivery",
+        "target_date": null,
+        "extra_notes": "Warna pudar hitam doff; tolong jahitan samping dicek juga"
+      }
+    },
+    {
+      "id": "DS-06",
+      "scenario": "reglue_sol_lepas",
+      "chat_text": "Min sol depan Vans Old Skool mulai menganga, enaknya reglue ya? Nama aku Sinta, no hp +6281355667788, nanti aku bawa sendiri tgl 14 Desember 2026.",
+      "expected": {
+        "customer_name": "Sinta",
+        "phone_number": "+6281355667788",
+        "shoe_item": "Vans Old Skool",
+        "shoe_material": null,
+        "primary_catalog_code": "REGLUE",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-14",
+        "extra_notes": "Sol depan mulai menganga"
+      }
+    },
+    {
+      "id": "DS-07",
+      "scenario": "express_service_kebutuhan_cepat",
+      "chat_text": "Kak butuh express cleaning buat sepatu lari Asics Novablast bahan mesh, sabtu pagi mau dipakai lari. Aku Tari, 085611223344, diantar ke tempat ya.",
+      "expected": {
+        "customer_name": "Tari",
+        "phone_number": "085611223344",
+        "shoe_item": "Asics Novablast",
+        "shoe_material": "mesh",
+        "primary_catalog_code": "EXPRESS",
+        "addon_names": [],
+        "delivery_method": "delivery",
+        "target_date": "2026-12-12",
+        "extra_notes": "Sabtu pagi mau dipakai lari"
+      }
+    },
+    {
+      "id": "DS-08",
+      "scenario": "format_nama_dan_nomor_tidak_baku",
+      "chat_text": "p kak, cuci deep buat converse chuck 70. sy yusuf 087899001122. antar sendiri hari ini.",
+      "expected": {
+        "customer_name": "Yusuf",
+        "phone_number": "087899001122",
+        "shoe_item": "Converse Chuck 70",
+        "shoe_material": null,
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-11",
+        "extra_notes": null
+      }
+    },
+    {
+      "id": "DS-09",
+      "scenario": "material_nubuck_dan_parfum",
+      "chat_text": "Halo LAVE STREAT, mau deep clean sepatu nubuck Timberland, sekalian tambah parfum sepatu kalau ada. Nama Nadia, 081298765432, jemput ke kos ya.",
+      "expected": {
+        "customer_name": "Nadia",
+        "phone_number": "081298765432",
+        "shoe_item": "Timberland",
+        "shoe_material": "nubuck",
+        "primary_catalog_code": "DEEP",
+        "addon_names": [
+          "Parfum Sepatu"
+        ],
+        "delivery_method": "pickup",
+        "target_date": null,
+        "extra_notes": "Jemput ke kos"
+      }
+    },
+    {
+      "id": "DS-10",
+      "scenario": "material_knit_tanpa_nama_dan_hp",
+      "chat_text": "Kak mau cuci cepat sepatu knit Adidas Ultraboost, kena cipratan lumpur dikit. Besok siang aku ke sana.",
+      "expected": {
+        "customer_name": null,
+        "phone_number": null,
+        "shoe_item": "Adidas Ultraboost",
+        "shoe_material": "knit",
+        "primary_catalog_code": "FAST",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-12",
+        "extra_notes": "Kena cipratan lumpur dikit; besok siang ke sana"
+      }
+    },
+    {
+      "id": "DS-11",
+      "scenario": "tanggal_format_slash",
+      "chat_text": "Permisi kak, mau deep cleaning Puma Palermo. Atas nama Kevin, nomor 083844556611. Rencana antar tanggal 15/12/2026.",
+      "expected": {
+        "customer_name": "Kevin",
+        "phone_number": "083844556611",
+        "shoe_item": "Puma Palermo",
+        "shoe_material": null,
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-15",
+        "extra_notes": null
+      }
+    },
+    {
+      "id": "DS-12",
+      "scenario": "beberapa_addon_sekaligus",
+      "chat_text": "Halo ka, mau unyellowing Nike Dunk Low, sekalian water repellent dan ganti tali sepatu kalau bisa. Saya Maya, 081122334455, nanti minta dikirim balik ya.",
+      "expected": {
+        "customer_name": "Maya",
+        "phone_number": "081122334455",
+        "shoe_item": "Nike Dunk Low",
+        "shoe_material": null,
+        "primary_catalog_code": "UNYELLOW",
+        "addon_names": [
+          "Water Repellent",
+          "Ganti Tali Sepatu"
+        ],
+        "delivery_method": "delivery",
+        "target_date": null,
+        "extra_notes": null
+      }
+    },
+    {
+      "id": "DS-13",
+      "scenario": "hanya_bertanya_belum_pasti_layanan",
+      "chat_text": "Kak sepatu sneakers sintetis saya bau apek sama debuan, bagusnya paket apa ya? Nama saya Fahmi, 085233445566.",
+      "expected": {
+        "customer_name": "Fahmi",
+        "phone_number": "085233445566",
+        "shoe_item": "sneakers",
+        "shoe_material": "synthetic",
+        "primary_catalog_code": null,
+        "addon_names": [],
+        "delivery_method": null,
+        "target_date": null,
+        "extra_notes": "Sepatu bau apek sama debuan, menanyakan rekomendasi paket"
+      }
+    },
+    {
+      "id": "DS-14",
+      "scenario": "material_campuran_mixed",
+      "chat_text": "Pagi kak, sepatu On Cloudtilt bahan kombinasi mesh dan suede mau cuci deep cleaning. Atas nama Clara, 081566778899, antar sendiri tgl 13 Desember 2026.",
+      "expected": {
+        "customer_name": "Clara",
+        "phone_number": "081566778899",
+        "shoe_item": "On Cloudtilt",
+        "shoe_material": "mixed",
+        "primary_catalog_code": "DEEP",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-13",
+        "extra_notes": null
+      }
+    },
+    {
+      "id": "DS-15",
+      "scenario": "nomor_hp_di_awal_kalimat",
+      "chat_text": "081277889900 - halo kak, ini Rizky. Mau reglue sol sepatu futsal Specs, nanti saya antar ke toko besok ya.",
+      "expected": {
+        "customer_name": "Rizky",
+        "phone_number": "081277889900",
+        "shoe_item": "sepatu futsal Specs",
+        "shoe_material": null,
+        "primary_catalog_code": "REGLUE",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-12",
+        "extra_notes": null
+      }
+    },
+    {
+      "id": "DS-16",
+      "scenario": "repaint_dengan_detail_warna",
+      "chat_text": "Kak mau repaint sepatu Jordan 1 Low jadi warna putih dan merah kayak Chicago. Nama Bagas, WA 089612345678, ambil di rumah aja.",
+      "expected": {
+        "customer_name": "Bagas",
+        "phone_number": "089612345678",
+        "shoe_item": "Jordan 1 Low",
+        "shoe_material": null,
+        "primary_catalog_code": "REPAINT",
+        "addon_names": [],
+        "delivery_method": "pickup",
+        "target_date": null,
+        "extra_notes": "Repaint jadi warna putih dan merah kayak Chicago"
+      }
+    },
+    {
+      "id": "DS-17",
+      "scenario": "chat_ambigu_tanpa_tanggal_dan_layanan",
+      "chat_text": "Halo ka, mau cuci sepatu Saloman XT-6. Nama saya Dina, nomornya 082211223344.",
+      "expected": {
+        "customer_name": "Dina",
+        "phone_number": "082211223344",
+        "shoe_item": "Saloman XT-6",
+        "shoe_material": null,
+        "primary_catalog_code": null,
+        "addon_names": [],
+        "delivery_method": null,
+        "target_date": null,
+        "extra_notes": null
+      }
+    },
+    {
+      "id": "DS-18",
+      "scenario": "express_dan_pickup",
+      "chat_text": "Min butuh express buat sepatu sekolah hitam bahan kulit, besok pagi harus udah beres. An. Putri, 085899887766, tolong pick up ke rumah.",
+      "expected": {
+        "customer_name": "Putri",
+        "phone_number": "085899887766",
+        "shoe_item": "sepatu sekolah hitam",
+        "shoe_material": "leather",
+        "primary_catalog_code": "EXPRESS",
+        "addon_names": [],
+        "delivery_method": "pickup",
+        "target_date": "2026-12-12",
+        "extra_notes": "Besok pagi harus udah beres"
+      }
+    },
+    {
+      "id": "DS-19",
+      "scenario": "fast_clean_dengan_catatan_tali",
+      "chat_text": "Kak fast clean aja buat sepatu Mizuno Wave Rider, talinya jangan dilepas kalau bisa. Saya Hendra, 081311447700, antar sendiri tgl 16 Desember 2026.",
+      "expected": {
+        "customer_name": "Hendra",
+        "phone_number": "081311447700",
+        "shoe_item": "Mizuno Wave Rider",
+        "shoe_material": null,
+        "primary_catalog_code": "FAST",
+        "addon_names": [],
+        "delivery_method": "drop_off",
+        "target_date": "2026-12-16",
+        "extra_notes": "Talinya jangan dilepas kalau bisa"
+      }
+    },
+    {
+      "id": "DS-20",
+      "scenario": "unyellowing_dengan_catatan_noda",
+      "chat_text": "Halo kak, midsole New Balance 2002R kuning banget sama ada noda tinta dikit, mau unyellowing. Nama Lala, 087766554433, dikirim via ojek/kurir ke sana.",
+      "expected": {
+        "customer_name": "Lala",
+        "phone_number": "087766554433",
+        "shoe_item": "New Balance 2002R",
+        "shoe_material": null,
+        "primary_catalog_code": "UNYELLOW",
+        "addon_names": [],
+        "delivery_method": "delivery",
+        "target_date": null,
+        "extra_notes": "Midsole kuning banget sama ada noda tinta dikit"
+      }
+    }
+  ]
+}
